@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design by Hong </title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            color: #111;
+            background: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            word-break: keep-all;
+        }
+        img { max-width: 100%; display: block; object-fit: cover; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        ul { list-style: none; }
+
+        /* TYPOGRAPHY */
+        .title-en { font-family: 'Playfair Display', serif; font-size: 3.5rem; letter-spacing: 0.02em; margin-bottom: 0.5rem; color: #000; }
+        .title-kr { font-size: 1.5rem; font-weight: 500; margin-bottom: 3rem; color: #555; letter-spacing: -0.02em; }
+        .text-center { text-align: center; }
+
+        /* LAYOUT (1920px 기준 최적화) */
+        .section { padding: 160px 0; }
+        .container { max-width: 1600px; margin: 0 auto; padding: 0 40px; }
+        .bg-light { background-color: #f9f9f9; }
+        .bg-black { background-color: #000; color: #fff; }
+        .bg-black .title-en, .bg-black .title-kr { color: #fff; }
+
+/* 애니메이션 효과 */
+        .fade-in { opacity: 0; transform: translateY(60px); transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* [3] HEADER */
+        header {
+            position: fixed; top: 0; width: 100%; height: 100px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 60px; z-index: 1000;
+            background: rgb(199, 199, 199); transition: 0.4s;
+        }
+        header.scrolled { background: rgba(0, 0, 0, 0.95); height: 80px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; }
+        nav { display: flex; gap: 50px; }
+        nav a { font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; position: relative; opacity: 0.7; }
+        nav a:hover { opacity: 1; }
+        nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: #d4af37; transition: 0.3s; }
+        nav a:hover::after { width: 100%; }
+        
+        /* HERO SECTION */
+        .hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .hero::before { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.3); }
+        .hero-text { position: relative; z-index: 1; color: #fff; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 6rem; letter-spacing: 0.1em; font-weight: 400; margin-bottom: 20px; }
+        .hero p { font-size: 1.4rem; font-weight: 300; letter-spacing: 0.05em; opacity: 0.9; }
+
+        /* ABOUT SECTION */
+        .about-header { border-bottom: 1px solid #000; padding-bottom: 20px; margin-bottom: 60px; font-weight: 600; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .about-layout { display: flex; gap: 80px; justify-content: space-between; }
+        
+        .about-left { flex: 0 0 55%; display: flex; flex-direction: column; gap: 20px; }
+        .tab-menu { display: flex; gap: 10px; }
+        .tab-btn { padding: 10px 30px; border: 1px solid #ddd; background: #fff; font-size: 0.9rem; cursor: pointer; transition: 0.3s; }
+        .tab-btn.active { background: #000; color: #fff; border-color: #000; }
+        .about-main-img { height: 500px; width: 100%; background: #eee; }
+        .about-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        .about-grid-item { aspect-ratio: 1/1; background: #eee; }
+        
+        .about-right { flex: 0 0 40%; display: flex; flex-direction: column; }
+        .about-sub-img { height: 350px; width: 100%; background: #eee; margin-bottom: 40px; }
+        .vision-title { font-size: 2rem; font-weight: 600; line-height: 1.4; margin-bottom: 20px; color: #000; }
+        .vision-desc { font-size: 1rem; color: #555; line-height: 1.8; margin-bottom: 40px; }
+        .feature-list { display: flex; flex-direction: column; gap: 30px; border-top: 1px solid #eee; padding-top: 30px; }
+        .feature-item { display: flex; align-items: center; gap: 20px; }
+        .feature-img { width: 80px; height: 80px; background: #ddd; }
+        .feature-text strong { display: block; font-size: 1.1rem; margin-bottom: 5px; }
+        .feature-text span { font-size: 0.9rem; color: #777; }
+
+        /* PHILOSOPHY */
+        .philo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 60px; }
+        .philo-card { height: 400px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .philo-card img { position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; opacity: 0.6; transition: transform 0.8s ease; }
+        .philo-card:hover img { transform: scale(1.05); opacity: 0.4; }
+        .philo-card h3 { position: relative; z-index: 1; font-family: 'Playfair Display', serif; font-size: 2.5rem; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* PRODUCTS */
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 60px; }
+        .product-card { height: 500px; position: relative; background: #eee; overflow: hidden; cursor: pointer; }
+        .product-card img { transition: transform 0.5s; }
+        .product-card:hover img { transform: scale(1.05); }
+        .product-card-title { position: absolute; bottom: 30px; left: 30px; font-size: 1.5rem; font-weight: 500; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+
+        /* PROCESS */
+        .process-wrap { display: flex; justify-content: space-between; gap: 20px; margin-top: 80px; }
+        .step-box { flex: 1; text-align: center; padding: 40px 20px; position: relative; }
+       /* [수정된 화살표 CSS] */
+.step-box::after { 
+    content: '→'; /* 기본 유니코드 화살표로 변경 */
+    position: absolute; 
+    right: -25px; 
+    top: 50px; /* 원형(step-circle) 옆 위치로 조정 */
+    font-size: 2.5rem; 
+    color: #818181; 
+    font-weight: 100;
+    font-family: serif;
+}
+
+/* 마지막 단계에서는 화살표 제거 */
+.step-box:last-child::after { 
+    display: none; 
+}
+
+/* 모바일 등 화면이 좁아져서 세로로 나열될 땐 화살표 숨기기 */
+@media (max-width: 1024px) {
+    .process-wrap { flex-direction: column; }
+    .step-box::after { display: none; }
+}
+        .step-circle { 
+            width: 120px; height: 120px; border: 1px solid #000; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            margin: 0 auto 30px; font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem; transition: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); 
+            background: #fff;
+        }
+        .step-box:hover .step-circle { 
+            background: #000; color: #fff; transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .step-box h4 { font-size: 1.3rem; font-weight: 600; margin-bottom: 15px; color: #000; }
+        .step-box p { font-size: 0.95rem; color: #666; line-height: 1.7; }
+
+        /* MATERIAL & STORE MIX */
+        .split-section { display: flex; }
+        .material-box { flex: 1; background: #f9f9f9; padding: 120px 80px; display: flex; gap: 40px; align-items: center; }
+        .material-img { width: 45%; height: 500px; background: #ddd; }
+        .material-text { width: 55%; }
+        .material-text h2 { font-size: 2.5rem; margin-bottom: 30px; font-family: 'Playfair Display', serif; }
+        .material-text li { font-size: 1rem; margin-bottom: 15px; border-bottom: 1px solid #eaeaea; padding-bottom: 15px; color: #333; }
+        .material-text li::before { content: '✓'; margin-right: 10px; font-weight: bold; }
+
+        .store-box { flex: 0 0 35%; background: #000; color: #fff; padding: 120px 80px; display: flex; flex-direction: column; justify-content: center; }
+        .store-box h2 { font-size: 3rem; margin-bottom: 20px; font-family: 'Playfair Display', serif; }
+        .store-box p { font-size: 1rem; color: #aaa; margin-bottom: 40px; }
+        .btn-white { display: inline-block; padding: 15px 40px; background: #fff; color: #000; font-weight: 500; font-size: 0.9rem; text-align: center; border: 1px solid #fff; transition: 0.3s; }
+        .btn-white:hover { background: transparent; color: #fff; }
+
+        /* PORTFOLIO */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 350px; gap: 15px; }
+        .port-item { overflow: hidden; background: #eee; position: relative; }
+        .port-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .port-item:hover img { transform: scale(1.05); }
+        .port-large { grid-column: span 2; grid-row: span 2; }
+        .port-wide { grid-column: span 2; }
+
+        /* FACTORY */
+        .factory {center/cover; text-align: center; color: #fff; position: relative; }
+        .factory::before { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); }
+        .factory .container { position: relative; z-index: 1; padding: 150px 0; }
+        .factory h2 { font-size: 3.5rem; font-family: 'Playfair Display', serif; margin-bottom: 20px; letter-spacing: 2px; }
+
+        /* CONTACT */
+        .contact-wrap { display: flex; gap: 100px; }
+        .contact-info { flex: 1; }
+        .contact-info .label { font-size: 0.9rem; font-weight: 600; color: #000; letter-spacing: 1px; margin-bottom: 10px; display: block; }
+        .contact-info h2 { font-size: 3rem; font-family: 'Playfair Display', serif; margin-bottom: 20px; }
+        .contact-info p { font-size: 1rem; color: #555; margin-bottom: 40px; }
+        .contact-info h3 { font-size: 2.5rem; font-weight: 400; margin-bottom: 10px; }
+
+        .contact-form { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 15px 0; border: none; border-bottom: 1px solid #ccc; font-family: inherit; font-size: 1rem; outline: none; transition: 0.3s; }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: #000; }
+        .contact-form button { padding: 20px; background: #000; color: #fff; border: none; font-size: 1rem; font-weight: 500; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        .contact-form button:hover { background: #333; }
+
+        /* FOOTER */
+        footer { background: #000; color: #777; padding: 60px 40px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #222; }
+        .f-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #fff; }
+        .f-info { font-size: 0.85rem; }
+
+        /* ANIMATION */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<header id="header">
+    <a href="#" class="logo">Design by Hong</a>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#process">Process</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+
+<section class="hero">
+
+    <!-- 영상 추가 -->
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="../img/1.png">
+    </video>
+
+    <div class="hero-text fade-in">
+        <h1>Design by Hong</h1>
+        <p>당신의 삶이 담길 단 하나의 선</p>
+    </div>
+
+</section>
+
+<section id="about" class="section">
+    <div class="container fade-in">
+        <div class="about-header">ABOUT</div>
+        <div class="about-layout">
+            <div class="about-left">
+                <div class="tab-menu">
+                    <button class="tab-btn active" data-src="../img/1.png">Space</button>
+                    <button class="tab-btn" data-src="../img/1.png">Detail</button>
+                    <button class="tab-btn" data-src="../img/1.png">Mood</button>
+                </div>
+                <img id="about-main-img" class="about-main-img" src="../img/1.png" alt="Space">
+                <div class="about-grid">
+                    <img class="about-grid-item" src="../img/1.png" alt="detail 1">
+                    <img class="about-grid-item" src="../img/1.png" alt="detail 2">
+                    <img class="about-grid-item" src="../img/1.png" alt="detail 3">
+                    <img class="about-grid-item" src="../img/1.png" alt="detail 4">
+                    <img class="about-grid-item" src="../img/1.png" alt="detail 5">
+                </div>
+            </div>
+            
+            <div class="about-right">
+                <img class="about-sub-img" src="../img/1.png" alt="Chair">
+                <h3 class="vision-title">당신의 삶이 담길 단 하나의 선</h3>
+                <p class="vision-desc">
+                    디자인 바이 홍은 단순히 가구를 채우는 것을 넘어, 공간의 본질을 융합합니다. 정교한 금속 프레임과 고급 세라믹 등 새로운 소재에 대한 연구를 바탕으로, 과감하지만 절제된 선을 통해 시간이 지나도 변치 않는 가치를 선사합니다.
+                </p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <img class="feature-img" src="../img/1.png" alt="bespoke">
+                        <div class="feature-text">
+                            <strong>Bespoke Design</strong>
+                            <span>오직 한 사람을 위한 맞춤 도면과 공간 설계</span>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <img class="feature-img" src="../img/1.png" alt="installation">
+                        <div class="feature-text">
+                            <strong>Perfect Installation</strong>
+                            <span>0.1mm의 오차도 허용하지 않는 직영 시공팀</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-black">
+    <div class="container">
+        <div class="about-header" style="border-color: #333; color: #fff;">PHILOSOPHY</div>
+        <h2 class="title-en text-center fade-in">Our Philosophy</h2>
+        <p class="title-kr text-center fade-in">공간을 대하는 네 가지 원칙</p>
+        
+        <div class="philo-grid fade-in">
+            <div class="philo-card">
+                <img src="../img/1.png" alt="Space">
+                <h3>SPACE</h3>
+            </div>
+            <div class="philo-card">
+                <img src="../img/1.png" alt="Detail">
+                <h3>DETAIL</h3>
+            </div>
+            <div class="philo-card">
+                <img src="../img/1.png" alt="Material">
+                <h3>MATERIAL</h3>
+            </div>
+            <div class="philo-card">
+                <img src="../img/1.png" alt="Craft">
+                <h3>CRAFT</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="products" class="section">
+    <div class="container text-center">
+        <h2 class="title-en fade-in">Product Category</h2>
+        <p class="title-kr fade-in">라이프스타일에 맞춘 다양한 맞춤 가구 솔루션</p>
+        
+        <div class="product-grid fade-in">
+            <div class="product-card">
+                <img src="../img/1.png" alt="맞춤가구" style="width:100%; height:100%; object-fit:cover;">
+                <div class="product-card-title">맞춤가구</div>
+            </div>
+            <div class="product-card">
+                <img src="../img/1.png" alt="주방가구" style="width:100%; height:100%; object-fit:cover;">
+                <div class="product-card-title">주방가구</div>
+            </div>
+            <div class="product-card">
+                <img src="../img/1.png" alt="붙박이장" style="width:100%; height:100%; object-fit:cover;">
+                <div class="product-card-title">붙박이장</div>
+            </div>
+            <div class="product-card">
+                <img src="../img/1.png" alt="냉장고장" style="width:100%; height:100%; object-fit:cover;">
+                <div class="product-card-title">냉장고장</div>
+            </div>
+            <div class="product-card">
+                <img src="../img/1.png" alt="라운드장" style="width:100%; height:100%; object-fit:cover;">
+                <div class="product-card-title">라운드장</div>
+            </div>
+            <div class="product-card">
+                <img src="../img/1.png" alt="수납가구" style="width:100%; height:100%; object-fit:cover;">
+                <div class="product-card-title">수납가구</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="process" class="section bg-light">
+    <div class="container">
+        <div style="text-align:right;" class="fade-in">
+            <span class="title-kr" style="margin-bottom:10px; display:block; font-size:1.1rem; letter-spacing:2px; color:#d4af37;">Bespoke Process</span>
+            <h2 class="title-en" style="font-size:4.5rem; margin-bottom:0;">Perfect Service</h2>
+            <p style="color:#777; margin-top:10px;">상상이 현실이 되는 0.1mm의 정밀한 여정</p>
+        </div>
+
+        <div class="process-wrap fade-in">
+            <div class="step-box">
+                <div class="step-circle">01</div>
+                <h4>Consulting</h4>
+                <p>1:1 심층 상담 및<br>라이프스타일 분석</p>
+            </div>
+            <div class="step-box">
+                <div class="step-circle">02</div>
+                <h4>Measurement</h4>
+                <p>전문가의 현장 실측 및<br>공간 밸런스 점검</p>
+            </div>
+            <div class="step-box">
+                <div class="step-circle">03</div>
+                <h4>Design</h4>
+                <p>정밀 도면 설계 및<br>자재 큐레이션</p>
+            </div>
+            <div class="step-box">
+                <div class="step-circle">04</div>
+                <h4>Production</h4>
+                <p>직영 공장을 통한<br>엄격한 정밀 제작</p>
+            </div>
+            <div class="step-box">
+                <div class="step-circle">05</div>
+                <h4>Installation</h4>
+                <p>직영 시공팀의<br>완벽한 인스톨</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="split-section fade-in">
+    <div class="material-box">
+        <img class="material-img" src="../img/1.png" alt="Material">
+        <div class="material-text">
+            <span class="about-header" style="border:none; padding:0; margin-bottom:10px; display:block;">MATERIAL</span>
+            <h2>High-End Materials</h2>
+            <p style="margin-bottom: 20px; color: #555;">시간이 지나도 변하지 않는 가치</p>
+            <ul>
+                <li>E0 등급 친환경 최고급 보드</li>
+                <li>세계적인 하드웨어 브랜드 Blum</li>
+                <li>독일 Hettich 프리미엄 하드웨어</li>
+                <li>오염에 강한 세라믹 및 정밀 아노다이징 메탈 프레임</li>
+            </ul>
+        </div>
+    </div>
+    <div class="store-box">
+        <span class="about-header" style="border-color:#555; padding:0; margin-bottom:10px; display:block; color:#aaa;">STORE</span>
+        <h2>Online Store</h2>
+        <p>디자인 바이 홍의 규격화된 프리미엄 라인업을 스마트스토어에서 만나보세요.</p>
+        <a href="https://blog.naver.com/design_byhong" target="_blank" class="btn-white">스마트스토어 방문하기 &rarr;</a>
+    </div>
+</div>
+
+<section id="portfolio" class="section">
+    <div class="container">
+        <div class="text-center fade-in">
+            <h2 class="title-en">Portfolio</h2>
+            <p class="title-kr">누군가의 일상이 예술이 된 기록</p>
+        </div>
+        
+        <div class="portfolio-grid fade-in">
+            <div class="port-item port-large"><img src="../img/1.png" alt="포트폴리오"></div>
+            <div class="port-item"><img src="../img/1.png" alt="포트폴리오"></div>
+            <div class="port-item"><img src="../img/1.png" alt="포트폴리오"></div>
+            <div class="port-item"><img src="../img/1.png" alt="포트폴리오"></div>
+            <div class="port-item"><img src="../img/1.png" alt="포트폴리오"></div>
+            <div class="port-item port-wide"><img src="../img/1.png" alt="포트폴리오"></div>
+        </div>
+    </div>
+</section>
+
+<section class="factory fade-in">
+    <div class="container">
+        <h2>OUR FACTORY</h2>
+        <p>디자인 바이 홍은 자체 제작 공장을 통해 고품질 맞춤 가구를 직접 생산합니다.</p>
+    </div>
+</section>
+
+<section id="contact" class="section">
+    <div class="container contact-wrap fade-in">
+        <div class="contact-info">
+            <span class="label">CONTACT</span>
+            <h2>Let's Talk</h2>
+            <p><strong>이제 당신의 이야기를 들려주세요.</strong><br>디자인 바이 홍과 함께 나만의 완벽한 공간을 스케치해보세요.</p>
+            
+            <h3>010. 8226. 6664</h3>
+            <p style="margin-bottom:0;">장재홍 대표<br>Instagram: @design_byhong</p>
+        </div>
+        
+        <div class="contact-form">
+            <form onsubmit="event.preventDefault(); alert('상담 예약이 접수되었습니다.');">
+                <input type="text" placeholder="성함 (Name)" required>
+                <input type="tel" placeholder="연락처 (Phone)" required>
+                <input type="text" placeholder="현장 주소 (Address)">
+                <textarea rows="3" placeholder="원하시는 공간 및 문의사항을 남겨주세요." required></textarea>
+                <button type="submit">상담 예약 신청</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="f-logo">Design by Hong</div>
+    <div class="f-info">
+        대표: 장재홍 | Tel: 010-8226-6664 | Instagram: @design_byhong<br>
+        Copyright © 2026 Design by Hong High-End Custom Furniture. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    // 스크롤 헤더 그림자 효과
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('header');
+        if (window.scrollY > 10) {
+            header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+        } else {
+            header.style.boxShadow = 'none';
+        }
+    });
+
+    // 스크롤 페이드인 애니메이션
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+    fadeElements.forEach(el => observer.observe(el));
+
+    // About 섹션 탭 이미지 변경
+    const tabs = document.querySelectorAll('.tab-btn');
+    const mainImg = document.getElementById('about-main-img');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            tabs.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            const newSrc = this.getAttribute('data-src');
+            mainImg.style.opacity = '0.5';
+            setTimeout(() => {
+                mainImg.src = newSrc;
+                mainImg.style.opacity = '1';
+            }, 200);
+        });
+    });
+</script>
+
+</body>
+</html>
+
