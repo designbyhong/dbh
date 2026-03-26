@@ -188,6 +188,89 @@
         .contact-form input:focus, .contact-form textarea:focus { border-color: #000; }
         .contact-form button { padding: 20px; background: #000; color: #fff; border: none; font-size: 1rem; font-weight: 500; cursor: pointer; margin-top: 20px; transition: 0.3s; }
         .contact-form button:hover { background: #333; }
+        /* =========================
+   📱 MOBILE RESPONSIVE
+========================= */
+@media (max-width: 1024px) {
+
+    /* 공통 */
+    .section { padding: 100px 0; }
+    .container { padding: 0 20px; }
+
+    /* 헤더 */
+    header { padding: 0 20px; height: 70px; }
+    nav { gap: 20px; }
+    nav a { font-size: 0.7rem; }
+
+    /* HERO */
+    .hero h1 { font-size: 3rem; }
+    .hero p { font-size: 1rem; }
+
+    /* ABOUT */
+    .about-layout { flex-direction: column; gap: 40px; }
+    .about-left, .about-right { flex: 100%; }
+    .about-main-img { height: 300px; }
+    .about-sub-img { height: 250px; }
+    .about-grid { grid-template-columns: repeat(3, 1fr); }
+
+    /* PHILOSOPHY */
+    .philo-grid { grid-template-columns: 1fr; }
+    .philo-card { height: 250px; }
+
+    /* PRODUCTS */
+    .product-grid { grid-template-columns: 1fr; }
+    .product-card { height: 300px; }
+
+    /* PROCESS */
+    .process-wrap { flex-direction: column; }
+    .step-box { padding: 30px 10px; }
+
+    /* MATERIAL + STORE */
+    .split-section { flex-direction: column; }
+    .material-box { flex-direction: column; padding: 60px 20px; }
+    .material-img { width: 100%; height: 250px; }
+    .material-text { width: 100%; }
+    .store-box { padding: 60px 20px; }
+
+    /* PORTFOLIO */
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 250px;
+    }
+    .port-large, .port-wide {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    /* CONTACT */
+    .contact-wrap { flex-direction: column; gap: 40px; }
+
+    /* FOOTER */
+    footer {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+
+
+/* 📱 더 작은 폰 */
+@media (max-width: 480px) {
+
+    .hero h1 { font-size: 2.2rem; }
+    .hero p { font-size: 0.9rem; }
+
+    .title-en { font-size: 2rem; }
+    .title-kr { font-size: 1rem; }
+
+    .step-circle {
+        width: 90px;
+        height: 90px;
+        font-size: 1.3rem;
+    }
+
+    .store-box h2 { font-size: 2rem; }
+}
 
         /* FOOTER */
         footer { background: #000; color: #777; padding: 60px 40px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #222; }
@@ -216,9 +299,9 @@
 <section class="hero">
 
     <!-- 영상 추가 -->
-    <video class="hero-video" autoplay muted loop playsinline>
-        <source src="../img/1.png">
-    </video>
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="../video/main.mp4" type="video/mp4">
+</video>
 
     <div class="hero-text fade-in">
         <h1>Design by Hong</h1>
